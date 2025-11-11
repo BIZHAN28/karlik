@@ -5,6 +5,8 @@ TagManager:
   serializedVersion: 2
   tags:
   - PlayerHitBox
+  - EnemyHitBox
+  - Enemy
   layers:
   - Default
   - TransparentFX

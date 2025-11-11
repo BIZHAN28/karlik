@@ -7,6 +7,7 @@ public class PlayerMovement : MonoBehaviour
     private Vector2 _movementDirection = Vector2.zero;
     private Animator _animator;
     private GameObject _view;
+    private Rigidbody2D _rigidbody;
 
     [SerializeField] 
     private float _movementSpeed = 5f;
@@ -20,6 +21,7 @@ public class PlayerMovement : MonoBehaviour
     {
         _view = transform.GetChild(0).gameObject;
         _animator = GetComponent<Animator>();
+        _rigidbody = GetComponent<Rigidbody2D>();
         EventBus.Instance.Subscribe<WKeyPressedSignal>(OnWKeyPressed);
         EventBus.Instance.Subscribe<AKeyPressedSignal>(OnAKeyPressed);
         EventBus.Instance.Subscribe<DKeyPressedSignal>(OnDKeyPressed);
@@ -36,7 +38,8 @@ public class PlayerMovement : MonoBehaviour
         {
             _animator.SetBool("isWalking", true);
             _movementDirection.Normalize();
-            transform.Translate(_movementDirection * _movementSpeed * Time.deltaTime);
+            
+            _rigidbody.velocity = _movementDirection * _movementSpeed;
         }
         else
         {
@@ -54,14 +57,16 @@ public class PlayerMovement : MonoBehaviour
     {
         _a = true;
         _movementDirection.x = -1;
-        _view.transform.localScale = new Vector3(-1, 1, 1);
+        _view.GetComponent<SpriteRenderer>().flipX = true;
+        transform.GetChild(1).transform.localScale = new Vector3(-1, 1, 1);
     }
 
     void OnDKeyPressed(DKeyPressedSignal signal)
     {
         _d = true;
         _movementDirection.x = 1;
-        _view.transform.localScale = new Vector3(1, 1, 1);
+        _view.GetComponent<SpriteRenderer>().flipX = false;
+        transform.GetChild(1).transform.localScale = new Vector3(1, 1, 1);
     }
 
     void OnSKeyPressed(SKeyPressedSignal signal)

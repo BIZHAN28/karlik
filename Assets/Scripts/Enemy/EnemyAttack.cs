@@ -4,6 +4,8 @@ public class EnemyAttack : MonoBehaviour
 {
     [SerializeField]
     private float _attackCooldown = 1f;
+    [SerializeField]
+    private int _attackDamage = 10;
     private float _attackCooldownTimer;
     private Animator _animator;
     private bool _isAttacking = false;
@@ -11,9 +13,10 @@ public class EnemyAttack : MonoBehaviour
     void Start()
     {
         _animator = GetComponent<Animator>();
+        transform.GetChild(1).GetComponent<EnemyAttackBox>().AttackDamage = _attackDamage;
     }
 
-    void OnTriggerEnter2D(Collider2D other)
+    void OnTriggerStay2D(Collider2D other)
     {
         if (other.gameObject.CompareTag("PlayerHitBox"))
         {
